@@ -1,4 +1,4 @@
-# LAB: VLANs and Inter-VLAN Routing
+<img width="436" height="364" alt="03-Inter-Vlan-Ping" src="https://github.com/user-attachments/assets/ee05bd60-9d98-4502-80e7-8bb612cda082" /><img width="557" height="326" alt="01-Network-topology" src="https://github.com/user-attachments/assets/2a34368f-ae8c-4678-a69d-9eca4854e9f0" /># LAB: VLANs and Inter-VLAN Routing
 
 **Tools:** Cisco Packet Tracer  
 **Topic:** Network Segmentation and Inter-VLAN Routing  
@@ -33,7 +33,8 @@ The topology consists of:
 - PC1: Sales department.
 - PC2: IT department.
 
-![Network Topology](screenshots/network-topology.png)
+![Network Topology](screenshots/01-Network-topology.png…]()
+.png)
 
 ## 4. IP Addressing Plan
 
@@ -174,7 +175,8 @@ ping 10.0.20.10
 
 A successful ping demonstrates communication between devices belonging to different VLANs through the router.
 
-![Inter-VLAN Connectivity Test](screenshots/inter-vlan-ping.png)
+![Inter-VLAN Connectivity Test](screenshots/03-Inter-Vlan-Ping.png…]()
+.png)
 
 ## 8. Project Structure
 
