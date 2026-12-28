@@ -33,9 +33,7 @@ The topology consists of:
 - PC1: Sales department.
 - PC2: IT department.
 
-![Network Topology](screenshots/01-Network-topology.png…]()
-.png)
-
+![Network Topology](screenshots/01-Network-topology.png)
 ## 4. IP Addressing Plan
 
 | Device | Interface | IP Address | Role |
@@ -175,8 +173,7 @@ ping 10.0.20.10
 
 A successful ping demonstrates communication between devices belonging to different VLANs through the router.
 
-![Inter-VLAN Connectivity Test](screenshots/03-Inter-Vlan-Ping.png…]()
-.png)
+![Inter-VLAN Ping](screenshots/03-Inter-Vlan-Ping.png)
 
 ## 8. Project Structure
 
