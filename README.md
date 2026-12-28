@@ -1,18 +1,23 @@
-<img width="436" height="364" alt="03-Inter-Vlan-Ping" src="https://github.com/user-attachments/assets/ee05bd60-9d98-4502-80e7-8bb612cda082" /><img width="557" height="326" alt="01-Network-topology" src="https://github.com/user-attachments/assets/2a34368f-ae8c-4678-a69d-9eca4854e9f0" /># LAB: VLANs and Inter-VLAN Routing
+# LAB 01 — VLANs and Inter-VLAN Routing
 
+**Level:** Beginner  
 **Tools:** Cisco Packet Tracer  
 **Topic:** Network Segmentation and Inter-VLAN Routing  
-**Method:** Router-on-a-Stick (IEEE 802.1Q)
+**Method:** Router-on-a-Stick (IEEE 802.1Q)  
+**Author:** Adlani-m-git
 
 ---
 
 ## 1. Project Overview
 
-This lab demonstrates how to divide a single Local Area Network (LAN) into two separate Virtual Local Area Networks (VLANs) and enable communication between them using Inter-VLAN Routing.
+This project demonstrates how to divide a Local Area Network (LAN) into two separate Virtual Local Area Networks (VLANs) and enable communication between them using Inter-VLAN Routing.
 
-The network is implemented using one Cisco router, one Cisco 2960 switch, and two PCs.
+The network is implemented using:
+- One Cisco router (R1).
+- One Cisco 2960 switch (SW1).
+- Two PCs (PC1 and PC2).
 
-The Router-on-a-Stick technique is used to allow a single physical router interface to handle traffic from multiple VLANs through logical subinterfaces.
+The Router-on-a-Stick technique allows a single physical router interface to handle traffic from multiple VLANs through logical subinterfaces using IEEE 802.1Q encapsulation.
 
 ## 2. Objectives
 
@@ -20,30 +25,33 @@ The Router-on-a-Stick technique is used to allow a single physical router interf
 - Create and configure VLANs on a Cisco switch.
 - Assign switch ports to specific VLANs.
 - Configure a trunk link using IEEE 802.1Q.
-- Configure Router-on-a-Stick on the router.
+- Implement Router-on-a-Stick on the router.
 - Enable communication between different VLANs.
-- Verify connectivity using ICMP ping.
+- Verify network connectivity using ICMP ping.
 
 ## 3. Network Topology
 
-The topology consists of:
+The topology consists of two separate departments:
 
-- R1: Cisco Router.
-- SW1: Cisco 2960 Switch.
-- PC1: Sales department.
-- PC2: IT department.
+- **VLAN 10 — SALES:** Connected to PC1.
+- **VLAN 20 — IT:** Connected to PC2.
+
+Both VLANs are connected to SW1, which communicates with R1 through a trunk link.
 
 ![Network Topology](screenshots/01-Network-topology.png)
+
 ## 4. IP Addressing Plan
+
+### 4.1 IP Address Configuration
 
 | Device | Interface | IP Address | Role |
 |---|---|---|---|
 | R1 | G0/0/0.10 | 10.0.10.1/24 | VLAN 10 Gateway |
 | R1 | G0/0/0.20 | 10.0.20.1/24 | VLAN 20 Gateway |
-| PC1 | Fa0 | 10.0.10.10/24 | VLAN 10 - SALES |
-| PC2 | Fa0 | 10.0.20.10/24 | VLAN 20 - IT |
+| PC1 | Fa0 | 10.0.10.10/24 | SALES |
+| PC2 | Fa0 | 10.0.20.10/24 | IT |
 
-### VLAN Configuration
+### 4.2 VLAN Configuration
 
 | VLAN ID | Name | Network |
 |---|---|---|
@@ -51,19 +59,19 @@ The topology consists of:
 | 20 | IT | 10.0.20.0/24 |
 | 99 | NATIVE | Native VLAN |
 
-### Switch Port Assignment
+### 4.3 Switch Port Assignment
 
-| Switch Interface | Mode | Assignment |
+| Switch Interface | Mode | Connected Device / Assignment |
 |---|---|---|
-| Fa0/1 | Trunk | R1 |
-| Fa0/2 | Access | VLAN 10 |
-| Fa0/3 | Access | VLAN 20 |
+| Fa0/1 | Trunk | R1 — G0/0/0 |
+| Fa0/2 | Access | PC1 — VLAN 10 |
+| Fa0/3 | Access | PC2 — VLAN 20 |
 
-## 5. Configuration
+## 5. Network Configuration
 
 ### 5.1 Switch Configuration (SW1)
 
-Create the VLANs:
+**Step 1: Create the VLANs**
 
 ```cisco
 enable
@@ -79,7 +87,7 @@ vlan 99
  name NATIVE
 ```
 
-Configure the access ports:
+**Step 2: Configure the access ports**
 
 ```cisco
 interface fa0/2
@@ -91,7 +99,7 @@ interface fa0/3
  switchport access vlan 20
 ```
 
-Configure the trunk port:
+**Step 3: Configure the trunk port**
 
 ```cisco
 interface fa0/1
@@ -104,7 +112,7 @@ end
 
 ### 5.2 Router Configuration (R1)
 
-Enable the physical interface:
+**Step 1: Enable the physical interface**
 
 ```cisco
 enable
@@ -114,7 +122,7 @@ interface g0/0/0
  no shutdown
 ```
 
-Configure the subinterface for VLAN 10:
+**Step 2: Configure the subinterface for VLAN 10**
 
 ```cisco
 interface g0/0/0.10
@@ -122,7 +130,7 @@ interface g0/0/0.10
  ip address 10.0.10.1 255.255.255.0
 ```
 
-Configure the subinterface for VLAN 20:
+**Step 3: Configure the subinterface for VLAN 20**
 
 ```cisco
 interface g0/0/0.20
@@ -134,46 +142,61 @@ end
 
 ## 6. PC Configuration
 
-**PC1 — SALES**
+Configure the IP settings manually on each PC through Desktop → IP Configuration.
 
-- IP Address: `10.0.10.10`
-- Subnet Mask: `255.255.255.0`
-- Default Gateway: `10.0.10.1`
+**PC1 — SALES (VLAN 10)**
 
-**PC2 — IT**
+| Parameter | Value |
+|---|---|
+| IP Address | 10.0.10.10 |
+| Subnet Mask | 255.255.255.0 |
+| Default Gateway | 10.0.10.1 |
 
-- IP Address: `10.0.20.10`
-- Subnet Mask: `255.255.255.0`
-- Default Gateway: `10.0.20.1`
+**PC2 — IT (VLAN 20)**
+
+| Parameter | Value |
+|---|---|
+| IP Address | 10.0.20.10 |
+| Subnet Mask | 255.255.255.0 |
+| Default Gateway | 10.0.20.1 |
 
 ## 7. Verification and Testing
 
-The following commands can be used to verify the configuration.
+After configuring the router and switch, use the following commands to verify the network.
 
-**On SW1:**
+**On SW1 — Check VLANs:**
 
 ```cisco
 show vlan brief
+```
+
+**On SW1 — Check trunk configuration:**
+
+```cisco
 show interfaces trunk
 ```
 
-**On R1:**
+**On R1 — Check interface status and IP addresses:**
 
 ```cisco
 show ip interface brief
 ```
 
-**Connectivity test:**
+### Inter-VLAN Connectivity Test
 
-From PC1, test communication with PC2:
+From PC1, open the Command Prompt and test communication with PC2:
 
 ```bash
 ping 10.0.20.10
 ```
 
-A successful ping demonstrates communication between devices belonging to different VLANs through the router.
+A successful ping confirms that devices in different VLANs can communicate through the router using Inter-VLAN Routing.
 
-![Inter-VLAN Ping](screenshots/03-Inter-Vlan-Ping.png)
+![Inter-VLAN Ping Test](screenshots/03-Inter-Vlan-Ping.png)
+
+### VLAN Configuration Screenshot
+
+![VLAN Configuration](screenshots/02-Vlan-Configuration.png)
 
 ## 8. Project Structure
 
@@ -181,28 +204,29 @@ A successful ping demonstrates communication between devices belonging to differ
 VLAN-Inter-VLAN-Routing-Packet-Tracer/
 │
 ├── README.md
-├── VLAN-Inter-VLAN-Routing.pkt
+├── lab-VLANs-SALES-IT.pkt
 │
 └── screenshots/
-    ├── network-topology.png
-    ├── vlan-configuration.png
-    └── inter-vlan-ping.png
+    ├── 01-Network-topology.png
+    ├── 02-Vlan-Configuration.png
+    └── 03-Inter-Vlan-Ping.png
 ```
 
 ## 9. How to Run the Project
 
 1. Install Cisco Packet Tracer.
 2. Clone or download this repository.
-3. Open the `.pkt` file using Cisco Packet Tracer.
+3. Open `lab-VLANs-SALES-IT.pkt` with Cisco Packet Tracer.
 4. Inspect the router and switch configurations.
-5. Test communication between PC1 and PC2.
+5. Verify the VLAN assignments and trunk configuration.
+6. Test connectivity between PC1 and PC2 using the ping command.
 
 ## 10. Author
 
 **Adlani-m-git**
 
-Computer Science Student
+Systems Security Student
 
 ---
 
-*This project was developed for educational purposes as part of learning computer networking and VLAN configuration using Cisco Packet Tracer.*
+*This project was developed for educational purposes as part of learning computer networking, VLAN configuration, and Inter-VLAN Routing using Cisco Packet Tracer.*
