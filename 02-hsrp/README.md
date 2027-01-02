@@ -79,6 +79,3 @@ write memory
 ![Ping](screenshots/04-ping-failover.png)
 
 **Result:** 187 packets sent, 183 received, 4 lost (3 during failover, 1 when R1 returned).
-
-## Credit
-Lab statement from [ROUIMI-NETWORK/network-labs](https://github.com/ROUIMI-NETWORK/network-labs).
